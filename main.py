@@ -1,4 +1,5 @@
 import pygame
+from datetime import date
 
 pygame.init()
 
@@ -20,6 +21,9 @@ GREEN = (0, 255, 0)
 
 startSeconds = 0
 startMinutes = 0
+stopSeconds = 0
+stopMinutes = 0
+minutes = 0
 
 while True:
 
@@ -33,14 +37,31 @@ while True:
             if startButtonRect.collidepoint(mousePosition): 
                 startSeconds = seconds
                 startMinutes = minutes
-                startTime = f"bunu: {startMinutes} seconds: {startSeconds}"
-                print(startTime)
 
             elif stopButtonRect.collidepoint(mousePosition):
+                print(f"collided: {int(stopMinutes)} mins and {int(stopSeconds)} secs")
                 stopSeconds = seconds
                 stopMinutes = minutes
-                stopTime = f"Bubli: {stopMinutes} seconds: {stopSeconds}"
-                print(stopTime)
+                print(f"collided: {int(stopMinutes)} mins and {int(stopSeconds)} secs")
+                print(f"minutes: {minutes} : seconds: {seconds}")
+    
+
+                # If the seconds goes above 60, then you start from 0 again, only updating the minutes
+                if not stopSeconds > 60:
+                    medSessionFile = open('read.txt', 'a')
+                    medSessionFile.write(f"Time: {str(int(stopMinutes))}:{str(stopSeconds)} Date: {date.today()}\n")    
+                    medSessionFile.close()
+                else:
+                    print("ABOVE 60")
+                    print(f"{int(stopMinutes)} mins {int(stopSeconds)} seconds")
+                    stopSeconds = stopSeconds - 60 # 1min 70  (10 secs) --> 2min70 (10secs)
+                    print(f"{int(stopMinutes)} mins {int(stopSeconds)} seconds") 
+                    medSessionFile = open('read.txt', 'a')
+                    medSessionFile.write(f"Time: {str(int(stopMinutes))}:{str(stopSeconds)} Date: {date.today()}\n")
+                    medSessionFile.close()
+
+                    
+
 
     screen.fill("white")
    
@@ -50,21 +71,24 @@ while True:
     ticks = pygame.time.get_ticks()
     seconds = ticks/1000 - startSeconds
     minutes = (ticks/1000)/60 - startMinutes
-    print(f"Seconds: {seconds}")
-    print(f"MINUTES: {minutes}")
+
+    
+
+    while seconds > 60:
+        seconds = seconds - 60
+
+    print(f"seconds within while loop: {seconds}")
 
     if startSeconds > 0: 
         screen.blit(font.render(str(seconds), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/2))
-        screen.blit(font.render(str(int(minutes)), True, BLACK), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
+        screen.blit(font.render(str(int(minutes)), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
     elif startSeconds == 0:
         screen.blit(font.render(str(0), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/2))
-        screen.blit(font.render(str(0), True, BLACK), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
+        screen.blit(font.render(str(0), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
 
-    # classes is getting confusing for me so erasing both button stopwatch class, so ill write out again what to do in this function (come back to it after rough functionality)
-    # when the start button is clicked, we save the value of the ticks at that moment in time in a variable called starttim
-
-    # startButton.draw()
-    # stopButton.draw()
+    if startSeconds > 0 and stopSeconds > 0:
+        screen.blit(font.render(str(stopSeconds), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/3))
+        screen.blit(font.render(str(int(stopMinutes)), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/3))
 
     # apply the above changes to the display
     pygame.display.flip()
