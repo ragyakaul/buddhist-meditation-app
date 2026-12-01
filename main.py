@@ -4,15 +4,19 @@ from datetime import date
 pygame.init()
 
 # Initialise
-SCREEN_HEIGHT = 1280
-SCREEN_WIDTH = 780
-screen = pygame.display.set_mode((SCREEN_HEIGHT, SCREEN_WIDTH))
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 780
+screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 clock = pygame.time.Clock()
-
 
 startImg = pygame.image.load('startbutton.jpg').convert()
 stopImg = pygame.image.load('stopbutton.jpg').convert()
 font = pygame.font.SysFont("Verdana", 60)
+
+
+startImg = pygame.transform.scale(startImg, (1/4 * SCREEN_WIDTH, 1/8 * SCREEN_HEIGHT))
+stopImg = pygame.transform.scale(stopImg, (1/4 * SCREEN_WIDTH, 1/8 * SCREEN_HEIGHT))
+
 
 WHITE = (255, 255, 255)
 RED = (255, 0, 0)
@@ -65,8 +69,8 @@ while True:
 
     screen.fill("white")
    
-    startButtonRect = screen.blit(startImg, (200, 150))
-    stopButtonRect = screen.blit(stopImg, (200, 500))
+    startButtonRect = screen.blit(startImg, (0.15*SCREEN_WIDTH, 0.75*SCREEN_HEIGHT))
+    stopButtonRect = screen.blit(stopImg, (0.6*SCREEN_WIDTH, 0.75*SCREEN_HEIGHT))
 
     ticks = pygame.time.get_ticks()
     seconds = ticks/1000 - startSeconds
@@ -80,15 +84,18 @@ while True:
     print(f"seconds within while loop: {seconds}")
 
     if startSeconds > 0: 
-        screen.blit(font.render(str(seconds), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/2))
-        screen.blit(font.render(str(int(minutes)), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
+        screen.blit(font.render(str(seconds), True, BLACK), (0.45 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+        screen.blit(font.render(":", True, BLACK), (0.43 * SCREEN_WIDTH, 0.495 * SCREEN_HEIGHT))
+        screen.blit(font.render(str(int(minutes)), True, BLACK), (0.4 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
     elif startSeconds == 0:
-        screen.blit(font.render(str(0), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/2))
-        screen.blit(font.render(str(0), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/2))
+        screen.blit(font.render(str(0.00), True, BLACK), (0.45 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+        screen.blit(font.render(":", True, BLACK), (0.43 * SCREEN_WIDTH, 0.495* SCREEN_HEIGHT))
+        screen.blit(font.render(str(0), True, BLACK), (0.4 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
 
     if startSeconds > 0 and stopSeconds > 0:
-        screen.blit(font.render(str(stopSeconds), True, BLACK), (SCREEN_HEIGHT/2, SCREEN_WIDTH/3))
-        screen.blit(font.render(str(int(stopMinutes)), True, RED), (SCREEN_HEIGHT/2.15, SCREEN_WIDTH/3))
+        screen.blit(font.render(str(stopSeconds), True, BLACK), (0.45 * SCREEN_WIDTH, 0.6 * SCREEN_HEIGHT))
+        screen.blit(font.render(":", True, BLACK), (0.43 * SCREEN_WIDTH, 0.595 * SCREEN_HEIGHT))
+        screen.blit(font.render(str(int(stopMinutes)), True, BLACK), (0.4 * SCREEN_WIDTH, 0.6 * SCREEN_HEIGHT))
 
     # apply the above changes to the display
     pygame.display.flip()
