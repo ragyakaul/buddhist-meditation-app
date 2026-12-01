@@ -1,0 +1,21 @@
+- [x]  Timer stops at ‘stop’ button clicked
+- [X]  Write that time to a file 
+- [X]  Add the date
+- [X]  Fix the unit of measurement, seconds should be only 60 seconds and then it should be minutes, clear presentation
+- [X]  Put start & stop button side by side & fix their size. Put the timer on the top. 
+            -[X] Make start and stop images SMALLER 
+            -[X] Make start and stop the same size
+            -[X] Put them in a place that makes sense
+            -[X] Put timer at top scaled well against start and stop
+- [X]  Creating super cute aesthetics and designs for my app (OMG!!!!!!)
+- [ ]  Fix miliseconds so it doesn't go off screen
+- [ ]  The timer should stop in place, not continue and display the final time below
+- [ ]  Maybe instead of stop button "saving" the result a save button should save it
+- [ ]  When clicking the stop button again, it shouldn't restart - let's think about this
+- [ ]  Is there any way to show the button has been clicked?
+- [ ]  Cin >>> File has an input option for notes to judge the quality of meditation - add notes
+- [ ]  [ Date, Time, Notes ]
+- [ ]  Would be nice to see the file contents - all the past times
+- [ ]  Make start time disappear when that stop is clicked
+- [ ]  Clean up and improve aesthetics, fix weird looks (Add more detailed steps at this stage)
+- [ ]  Divide code into 3 parts, input, processing and execution (something like thatls)
