@@ -33,6 +33,7 @@ startMinutes = 0
 stopSeconds = 0
 stopMinutes = 0
 minutes = 0
+stopCount = 0
 
 while True:
 
@@ -47,12 +48,10 @@ while True:
                 startSeconds = seconds
                 startMinutes = minutes
 
-            elif stopButtonRect.collidepoint(mousePosition):
-                print(f"collided: {int(stopMinutes)} mins and {int(stopSeconds)} secs")
+            elif stopButtonRect.collidepoint(mousePosition) and stopCount == 0:
+                stopCount = stopCount + 1
                 stopSeconds = seconds
                 stopMinutes = minutes
-                print(f"collided: {int(stopMinutes)} mins and {int(stopSeconds)} secs")
-                print(f"minutes: {minutes} : seconds: {seconds}")
     
 
                 # If the seconds goes above 60, then you start from 0 again, only updating the minutes
@@ -61,10 +60,7 @@ while True:
                     medSessionFile.write(f"Time: {str(int(stopMinutes))}:{str(stopSeconds)} Date: {date.today()}\n")    
                     medSessionFile.close()
                 else:
-                    print("ABOVE 60")
-                    print(f"{int(stopMinutes)} mins {int(stopSeconds)} seconds")
                     stopSeconds = stopSeconds - 60 # 1min 70  (10 secs) --> 2min70 (10secs)
-                    print(f"{int(stopMinutes)} mins {int(stopSeconds)} seconds") 
                     medSessionFile = open('read.txt', 'a')
                     medSessionFile.write(f"Time: {str(int(stopMinutes))}:{str(stopSeconds)} Date: {date.today()}\n")
                     medSessionFile.close()
@@ -89,8 +85,9 @@ while True:
         seconds = seconds - 60
 
     print(f"seconds within while loop: {seconds}")
+    seconds = round(seconds, 2)
 
-    if startSeconds > 0: 
+    if startSeconds > 0 and stopSeconds == 0: 
         screen.blit(font.render(str(seconds), True, DARKPINK), (0.45 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
         screen.blit(font.render(":", True, DARKPINK), (0.43 * SCREEN_WIDTH, 0.495 * SCREEN_HEIGHT))
         screen.blit(font.render(str(int(minutes)), True, DARKPINK), (0.4 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
@@ -100,10 +97,10 @@ while True:
         screen.blit(font.render(str(0), True, DARKPINK), (0.4 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
 
     if startSeconds > 0 and stopSeconds > 0:
-        screen.blit(font.render(str(stopSeconds), True, DARKPINK), (0.45 * SCREEN_WIDTH, 0.6 * SCREEN_HEIGHT))
-        screen.blit(font.render(":", True, DARKPINK), (0.43 * SCREEN_WIDTH, 0.595 * SCREEN_HEIGHT))
-        screen.blit(font.render(str(int(stopMinutes)), True, DARKPINK), (0.4 * SCREEN_WIDTH, 0.6 * SCREEN_HEIGHT))
-
+        screen.blit(font.render(str(stopSeconds), True, DARKPINK), (0.45 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+        screen.blit(font.render(":", True, DARKPINK), (0.43 * SCREEN_WIDTH, 0.495 * SCREEN_HEIGHT))
+        screen.blit(font.render(str(int(stopMinutes)), True, DARKPINK), (0.4 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+         
     # apply the above changes to the display
     pygame.display.flip()
 
