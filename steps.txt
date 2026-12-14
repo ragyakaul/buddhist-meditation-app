@@ -1,3 +1,4 @@
+Core goals
 - [x]  Timer stops at ‘stop’ button clicked
 - [X]  Write that time to a file 
 - [X]  Add the date
@@ -10,14 +11,22 @@
 - [X]  Creating super cute aesthetics and designs for my app (OMG!!!!!!)
 - [X]  Fix miliseconds so it doesn't go off screen
 - [X]  The timer should stop in place, not continue and display the final time below
-- [ ]  Clicking stop a second time should not to anything
-- [ ]  Start should start again from 0 though
-- [ ]  Maybe instead of stop button "saving" the result a save button should save it
-- [ ]  When clicking the 'start' button again, it shouldn't restart - let's think about this
-- [ ]  Is there any way to show the button has been clicked? - UI stuff, emphasize
+- [X]  Clicking stop a second time should not to anything
+- [X]  Make start time disappear when that stop is clicked
+- [X]  Clean up and improve aesthetics, fix weird looks
+- [X]  Maybe instead of stop button "saving" the result a save button should save it - some way to alert user we've saved the result (and allow undo)
+        -[X] Display save button
+        -[X] Display conditionally when required
+        -[X] Hook it up with saving rather than the stop button
+- [X]  Is there any way to show the button has been clicked? - UI stuff, emphasize [Done through sound]
+- [ ]  Divide code into 3 parts, input, processing and execution (something like that) - so when we revisit it's a bit clearer to understand
+- [ ]  Get it on the Ipad so we can start using it 
+
+Stretch goals
+- [ ]  Fix Bug: Clicking Start button should start timrt again from 0 - not some random time - maybe will expose other bugs
+- [ ]  Visually emphasize button when clicked
 - [ ]  Cin >>> File has an input option for notes to judge the quality of meditation - add notes
 - [ ]  [ Date, Time, Notes ]
 - [ ]  Would be nice to see the file contents - all the past times
-- [ ]  Make start time disappear when that stop is clicked
-- [ ]  Clean up and improve aesthetics, fix weird looks (Add more detailed steps at this stage)
-- [ ]  Divide code into 3 parts, input, processing and execution (something like thatls)
+- [ ]  Explain instructions and purpose of this whole thing is a cute dialogue box that is clickable. 
+- [ ]  Test ??
