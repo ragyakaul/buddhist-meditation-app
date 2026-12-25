@@ -19,11 +19,26 @@ Core goals
         -[X] Display conditionally when required
         -[X] Hook it up with saving rather than the stop button
 - [X]  Is there any way to show the button has been clicked? - UI stuff, emphasize [Done through sound]
-- [ ]  Divide code into 3 parts, input, processing and execution (something like that) - so when we revisit it's a bit clearer to understand
+- [X]  Divide code into 3 parts, input, processing and execution (something like that) - so when we revisit it's a bit clearer to understand
+        [X] Read doco on IPO - example only
+        [X] Re-read full code to understand how to divide it
+        [X] Writing input function & everything else  
+- [ ]  Debugging the 3 part approach to return to original spaghetti code functionality 
+        - [X] Pre meditation
+        - [X] During meditation
+        - [X] Stop meditation
+                -[] Annoying 2 decimal places bug
+        - [X] Save meditation
+                -[X] Save med bug
+        - [X] Quit game when close button is clicked
+- [ ]  Just retreive the high score from the database and display it in text! 
+        - [X] Use CSV instead since it'll be easier
+        - [ ] Convert time to a number to find high score
+        - [ ] Render high score
 - [ ]  Get it on the Ipad so we can start using it 
 
 Stretch goals
-- [ ]  Fix Bug: Clicking Start button should start timrt again from 0 - not some random time - maybe will expose other bugs
+- [X]  Fix Bug: Clicking Start button should start timrt again from 0 - not some random time - maybe will expose other bugs
 - [ ]  Visually emphasize button when clicked
 - [ ]  Cin >>> File has an input option for notes to judge the quality of meditation - add notes
 - [ ]  [ Date, Time, Notes ]
