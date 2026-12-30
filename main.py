@@ -177,10 +177,12 @@ def render():
 
     pygame.display.flip()
 
-
+highScore = 0.0
+highScoreMins = 0
 def getHighScore():
+    global highScore
     with open('medsessions.csv') as f:
-        for line in f:
+        for line in f: 
            line = line.strip()
            DateTimeAsList = line.split(',')
            Date = DateTimeAsList[0]
@@ -191,6 +193,12 @@ def getHighScore():
            timeMinutesInSeconds = timeMinutes * 60
            timeSeconds = timeSeconds + timeMinutesInSeconds
            print(timeSeconds)
+           if timeSeconds > highScore:
+            highScore = timeSeconds
+            highScoreMins = Time
+            dateOfHighScore = Date
+    print(f"highScore: {highScore} highScoreMins: {highScoreMins} Date: {dateOfHighScore}")
+
 
 getHighScore()
     
@@ -200,11 +208,14 @@ while True:
     # Also startButtonClicked, stopCount, 
     # So you provide this context over ?? Lul idk
     # Based on the events (Quit or mouse button down) do different things
+    """
     newState = input(pygame.event.get())
 
     processing(newState)
 
     render()
+    """
+
 
     
 

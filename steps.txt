@@ -33,7 +33,8 @@ Core goals
         - [X] Quit game when close button is clicked
 - [ ]  Just retreive the high score from the database and display it in text! 
         - [X] Use CSV instead since it'll be easier
-        - [ ] Convert time to a number to find high score
+        - [X] Convert time to a number to find high score
+        - [X] Display high score in minutes : seconds
         - [ ] Render high score
 - [ ]  Get it on the Ipad so we can start using it 
 
