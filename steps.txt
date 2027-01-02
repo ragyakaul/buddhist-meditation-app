@@ -31,11 +31,15 @@ Core goals
         - [X] Save meditation
                 -[X] Save med bug
         - [X] Quit game when close button is clicked
-- [ ]  Just retreive the high score from the database and display it in text! 
+- [X]  Just retreive the high score from the database and display it in text! 
         - [X] Use CSV instead since it'll be easier
         - [X] Convert time to a number to find high score
         - [X] Display high score in minutes : seconds
-        - [ ] Render high score
+        - [X] Render high score
+                - [X] Render some text in the correct area
+                - [X] Fix display size/position
+                - [X] Display the high score
+                - [X] Make sure the order of things is preserved and not confusing
 - [ ]  Get it on the Ipad so we can start using it 
 
 Stretch goals

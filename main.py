@@ -12,9 +12,9 @@ class GameState(Enum):
     DURING_MEDITATION = 1
     STOP_MEDITATION = 2
     SAVE_MEDITATION = 3
-    QUIT_GAME = 4
-
-
+    HIGH_SCORE = 4
+    QUIT_GAME = 5
+    
 SCREEN_WIDTH = 1199
 SCREEN_HEIGHT = 670
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -26,14 +26,17 @@ containerImg = pygame.image.load('retropopup.jpg').convert()
 startImg = pygame.image.load('startbutton.jpg').convert()
 stopImg = pygame.image.load('stopbutton.jpg').convert()
 saveImg = pygame.image.load('save.jpg').convert()
+resetImg = pygame.image.load('reseticon.jpg').convert()
 
 font = pygame.font.SysFont("Verdana", 60)
+fontText = pygame.font.SysFont("Verdana", 20)
 
 # IMAGE SIZE
 startImg = pygame.transform.scale(startImg, (0.25 * SCREEN_WIDTH, 0.125 * SCREEN_HEIGHT))
 stopImg = pygame.transform.scale(stopImg, (0.25 * SCREEN_WIDTH, 0.125 * SCREEN_HEIGHT))
 containerImg = pygame.transform.scale(containerImg, (0.65 * SCREEN_WIDTH, 0.75 * SCREEN_HEIGHT ))
 saveImg = pygame.transform.scale(saveImg, (0.25 * SCREEN_WIDTH, 0.125 * SCREEN_HEIGHT))
+resetImg = pygame.transform.scale(resetImg, (0.15 * SCREEN_HEIGHT, 0.15 * SCREEN_HEIGHT))
 
 # COLORS
 WHITE = (255, 255, 255)
@@ -43,7 +46,6 @@ GREEN = (0, 255, 0)
 DARKPINK = (231, 84, 128)
 
 # Variables required for further processing
-# Should this be moved to input??
 startSeconds = 0
 startMinutes = 0
 stopSeconds = 0
@@ -57,6 +59,7 @@ stopofMeditationTimeStampMs = 0
 startButtonRect = pygame.Rect(0, 0, 0, 0)
 stopButtonRect = pygame.Rect(0, 0, 0, 0)
 saveButtonRect = pygame.Rect(0, 0, 0, 0)
+resetButtonRect = pygame.Rect(0, 0, 0, 0)
 
 meditationDurationM = 0
 meditationDurationS = 0
@@ -78,6 +81,9 @@ def input(pygame_events) -> GameState:
 
             elif saveButtonRect.collidepoint(mousePosition):
                 return GameState.SAVE_MEDITATION
+
+            elif resetButtonRect.collidepoint(mousePosition):
+                return GameState.PRE_MEDITATION
 
             
 
@@ -107,6 +113,7 @@ def processing(newState: GameState):
         currentState = GameState.DURING_MEDITATION
 
     elif newState == GameState.PRE_MEDITATION:
+        pygame.mixer.Sound('vintage-button-click.mp3').play()
         currentState = GameState.PRE_MEDITATION 
 
     elif currentState == GameState.DURING_MEDITATION and newState == GameState.STOP_MEDITATION:
@@ -123,7 +130,11 @@ def processing(newState: GameState):
         medSessionFile = open('medsessions.csv', 'a')
         medSessionFile.write(f"{date.today()},{str(int(stopMeditationM))}:{str(stopMeditationS)}\n")
         medSessionFile.close()
+        currentState = GameState.HIGH_SCORE
+
+    elif currentState == GameState.HIGH_SCORE and newState == GameState.PRE_MEDITATION:
         currentState = GameState.PRE_MEDITATION
+
     elif newState == GameState.QUIT_GAME:
         pygame.quit()
 
@@ -143,6 +154,8 @@ def render():
     global meditationDurationM
     global stopMeditationS
     global stopMeditationM
+    global resetButtonRect
+    global highScore
 
     screen.fill("white")
     
@@ -175,6 +188,13 @@ def render():
         screen.blit(font.render(str(int(stopMeditationM)), True, DARKPINK), (0.44 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
         saveButtonRect = screen.blit(saveImg, (0.4*SCREEN_WIDTH, 0.6*SCREEN_HEIGHT))
 
+    elif currentState == GameState.HIGH_SCORE:
+        screen.blit(font.render(str(stopMeditationS), True, DARKPINK), (0.5 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+        screen.blit(font.render(":", True, DARKPINK), (0.47 * SCREEN_WIDTH, 0.495 * SCREEN_HEIGHT))
+        screen.blit(font.render(str(int(stopMeditationM)), True, DARKPINK), (0.44 * SCREEN_WIDTH, 0.5 * SCREEN_HEIGHT))
+        resetButtonRect = screen.blit(resetImg, (0.65*SCREEN_WIDTH, 0.6*SCREEN_HEIGHT))
+        screen.blit(fontText.render(str(highScore), True, DARKPINK), (0.25*SCREEN_WIDTH, 0.65*SCREEN_HEIGHT))
+
     pygame.display.flip()
 
 highScore = 0.0
@@ -197,10 +217,11 @@ def getHighScore():
             highScore = timeSeconds
             highScoreMins = Time
             dateOfHighScore = Date
-    print(f"highScore: {highScore} highScoreMins: {highScoreMins} Date: {dateOfHighScore}")
+    output = f"High Score: {highScoreMins} Date: {dateOfHighScore}"
+    return output
 
 
-getHighScore()
+highScore = getHighScore()
     
 while True:
     
@@ -208,13 +229,13 @@ while True:
     # Also startButtonClicked, stopCount, 
     # So you provide this context over ?? Lul idk
     # Based on the events (Quit or mouse button down) do different things
-    """
+
     newState = input(pygame.event.get())
 
     processing(newState)
 
     render()
-    """
+    
 
 
     
